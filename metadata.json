@@ -1,0 +1,8 @@
+{
+  "name": "CivicAI — AI Powered Citizen Assistance Platform",
+  "description": "An AI-powered citizen companion that simplifies reporting civic issues, identifying responsible departments, generating professional complaint letters, providing legal guidance, and tracking complaint progress.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
