@@ -1,9 +1,9 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { 
-  onAuthStateChanged, 
-  signInWithPopup, 
-  signOut, 
-  User as FirebaseUser 
+import {
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+  User as FirebaseUser
 } from "firebase/auth";
 import { auth, googleProvider } from "../lib/firebase";
 
@@ -148,9 +148,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setCurrentUser(profile);
         syncToLocalStorage(profile);
       } else {
-        // If there's a guest session in localStorage, keep it. Otherwise set to null
+        // Preserve guest and local simulated email sessions across reload
         const isGuest = localStorage.getItem("civicai_is_guest") === "true";
-        if (!isGuest) {
+        const storedUid = localStorage.getItem("civicai_uid") || "";
+        const isLocalEmailSession = storedUid.startsWith("custom_user_");
+        if (!isGuest && !isLocalEmailSession) {
           setCurrentUser(null);
           syncToLocalStorage(null);
         }

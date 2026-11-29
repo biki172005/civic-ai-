@@ -2,6 +2,7 @@ import express, { Express } from "express";
 import helmet from "helmet";
 import { requestLogger } from "./middleware/logger";
 import { errorHandler } from "./middleware/error";
+import { apiRateLimiter } from "./middleware/rateLimit";
 import apiRouter from "./routes/api";
 
 export interface CreateAppOptions {
@@ -28,8 +29,9 @@ export function createApiApp(options: CreateAppOptions = {}): Express {
   app.use(express.json({ limit: "10mb" }));
   app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
-  // Request logger
+  // Request logger & API rate limiting
   app.use(requestLogger);
+  app.use("/api", apiRateLimiter());
 
   // API Routing (both Legacy compatibility and REST API v1)
   app.use("/api", apiRouter);

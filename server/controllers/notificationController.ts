@@ -18,6 +18,12 @@ export class NotificationController {
     try {
       if (!req.user) return res.status(401).json({ error: "Unauthorized" });
 
+      const userNotifications = await NotificationService.getUserNotifications(req.user.id);
+      const ownsNotification = userNotifications.some((n) => n.id === req.params.id);
+      if (!ownsNotification) {
+        return res.status(404).json({ error: "Notification not found for current user." });
+      }
+
       const success = await NotificationService.markAsRead(req.params.id);
       if (!success) {
         return res.status(404).json({ error: "Notification not found." });

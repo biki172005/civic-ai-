@@ -2,22 +2,22 @@ import { useState, useRef, useEffect } from "react";
 import { IssueAnalysis, Complaint, ComplaintStatus } from "../types";
 import { TRANSLATIONS, Language } from "../utils/translations";
 import { generateComplaintPDF } from "../utils/pdfGenerator";
-import { 
-  Send, 
-  Sparkles, 
-  AlertOctagon, 
-  Building2, 
-  Clock, 
-  Scale, 
-  Camera, 
-  MapPin, 
-  Copy, 
-  Check, 
-  Download, 
-  Globe, 
-  Save, 
-  RefreshCw, 
-  ArrowRight, 
+import {
+  Send,
+  Sparkles,
+  AlertOctagon,
+  Building2,
+  Clock,
+  Scale,
+  Camera,
+  MapPin,
+  Copy,
+  Check,
+  Download,
+  Globe,
+  Save,
+  RefreshCw,
+  ArrowRight,
   Info,
   AlertTriangle,
   ShieldAlert,
@@ -212,8 +212,8 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
     setSpeechError(null);
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      setSpeechError(language === "english" 
-        ? "Speech recognition is not supported in this browser. Please try using Chrome, Edge, or Safari." 
+      setSpeechError(language === "english"
+        ? "Speech recognition is not supported in this browser. Please try using Chrome, Edge, or Safari."
         : "इस ब्राउज़र में स्पीच रिकग्निशन समर्थित नहीं है। कृपया क्रोम, एज या सफारी का उपयोग करें।");
       return;
     }
@@ -268,7 +268,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
         recognition.start();
       } catch (err) {
         console.error("Failed to start recognition:", err);
-        setSpeechError(language === "english" 
+        setSpeechError(language === "english"
           ? "Failed to initialize microphone stream. Please try again."
           : "माइक्रोफ़ोन स्ट्रीम प्रारंभ करने में विफल। कृपया पुनः प्रयास करें।");
       }
@@ -315,19 +315,19 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
   // Emergency hazard detection
   const isEmergencyIssue = () => {
     const text = description.toLowerCase();
-    return text.includes("fire") || 
-           text.includes("spark") || 
-           text.includes("loose wire") || 
-           text.includes("broken pole") || 
-           text.includes("gas leak") || 
-           text.includes("shock") || 
-           text.includes("electrocution") || 
-           text.includes("falling building") || 
-           text.includes("collapsing") ||
-           text.includes("सिलेंडर") ||
-           text.includes("आग") ||
-           text.includes("बिजली का तार") ||
-           text.includes("गैस रिसाव");
+    return text.includes("fire") ||
+      text.includes("spark") ||
+      text.includes("loose wire") ||
+      text.includes("broken pole") ||
+      text.includes("gas leak") ||
+      text.includes("shock") ||
+      text.includes("electrocution") ||
+      text.includes("falling building") ||
+      text.includes("collapsing") ||
+      text.includes("सिलेंडर") ||
+      text.includes("आग") ||
+      text.includes("बिजली का तार") ||
+      text.includes("गैस रिसाव");
   };
 
   const handleDrag = (e: React.DragEvent) => {
@@ -411,7 +411,12 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
       const response = await fetch("/api/analyze-issue", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ description: finalDesc })
+        body: JSON.stringify({
+          description: finalDesc,
+          category,
+          language,
+          title: location ? `${category} issue at ${location}` : undefined
+        })
       });
 
       if (!response.ok) {
@@ -423,7 +428,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
 
       let maskedEng = data.complaintDraft.bodyEnglish;
       let maskedHin = data.complaintDraft.bodyHindi;
-      
+
       // Mask any residual Aadhaar patterns inside the draft letters
       maskedEng = maskedEng.replace(/\b\d{4}[-\s]?\d{4}[-\s]?\d{4}\b/g, "XXXX-XXXX-XXXX");
       maskedHin = maskedHin.replace(/\b\d{4}[-\s]?\d{4}[-\s]?\d{4}\b/g, "XXXX-XXXX-XXXX");
@@ -491,7 +496,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
     if (!analysis) return;
     try {
       setPdfGenerating(true);
-      
+
       const customizedAnalysis: IssueAnalysis = {
         ...analysis,
         complaintDraft: {
@@ -545,9 +550,9 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
 
   const handleRegisterComplaint = () => {
     if (!analysis) return;
-    
+
     const finalName = citizenName.trim() || t.anonymousCitizen;
-    
+
     // Customize the letters inside the final analysis copy with any manual edits
     const customizedAnalysis: IssueAnalysis = {
       ...analysis,
@@ -587,7 +592,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
 
     onAddComplaint(newComplaint);
     setSaveSuccess(true);
-    
+
     setTimeout(() => {
       onNavigate("history");
     }, 1500);
@@ -629,7 +634,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
 
       {/* Emergency Bulletin Banner */}
       {wizardStep === 1 && isEmergencyIssue() && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           className="p-5 bg-red-50 border border-red-200 rounded-2xl flex flex-col md:flex-row gap-4 justify-between items-start md:items-center shadow-sm relative overflow-hidden"
@@ -662,7 +667,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
 
       {/* STEP 0: Category & Location selection */}
       {wizardStep === 0 && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
           className="p-6 rounded-2xl bg-white/65 backdrop-blur-md border border-slate-200/60 shadow-sm space-y-6"
@@ -724,7 +729,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
 
       {/* STEP 1: Describe Civic Issue */}
       {wizardStep === 1 && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
           className="p-6 rounded-2xl bg-white/65 backdrop-blur-md border border-slate-200/60 shadow-sm space-y-6"
@@ -737,13 +742,12 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
               <button
                 type="button"
                 onClick={toggleListening}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
-                  isListening 
-                    ? "bg-red-500 text-white animate-pulse shadow-md shadow-red-500/20" 
-                    : theme === "emerald" 
-                      ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200" 
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${isListening
+                    ? "bg-red-500 text-white animate-pulse shadow-md shadow-red-500/20"
+                    : theme === "emerald"
+                      ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200"
                       : "bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200"
-                }`}
+                  }`}
                 title={language === "english" ? "Dictate issue details" : "विवरण बोलकर टाइप करें"}
                 id="btn-voice-to-text"
               >
@@ -787,8 +791,8 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
               <p className="text-[11px] text-red-500 font-medium animate-pulse flex items-center gap-1.5 mt-1 bg-red-50 border border-red-100 px-3 py-1.5 rounded-lg">
                 <span className="w-2 h-2 rounded-full bg-red-500 inline-block animate-ping" />
                 <span>
-                  {language === "english" 
-                    ? "Listening in English/Hinglish... Speak clearly into your mic." 
+                  {language === "english"
+                    ? "Listening in English/Hinglish... Speak clearly into your mic."
                     : "हिन्दी में सुन रहा है... अपने माइक में स्पष्ट बोलें।"}
                 </span>
               </p>
@@ -824,9 +828,8 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                       <button
                         type="button"
                         onClick={() => setAutoApplySuggestions(!autoApplySuggestions)}
-                        className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-colors cursor-pointer ${
-                          autoApplySuggestions ? "bg-blue-600 text-white" : "bg-slate-200 text-slate-600 hover:bg-slate-300"
-                        }`}
+                        className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-colors cursor-pointer ${autoApplySuggestions ? "bg-blue-600 text-white" : "bg-slate-200 text-slate-600 hover:bg-slate-300"
+                          }`}
                       >
                         {autoApplySuggestions ? "ENABLED" : "DISABLED"}
                       </button>
@@ -841,12 +844,11 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
 
                     <div className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
                       <span className="text-slate-500 text-[10px] font-medium">Priority Level:</span>
-                      <span className={`font-extrabold px-2 py-0.5 rounded text-[10px] uppercase tracking-wide ${
-                        aiSuggestedPriority === "Emergency" ? "bg-red-500 text-white animate-pulse" :
-                        aiSuggestedPriority === "High" ? "bg-amber-500 text-white" :
-                        aiSuggestedPriority === "Medium" ? "bg-blue-600 text-white" :
-                        "bg-emerald-600 text-white"
-                      }`}>
+                      <span className={`font-extrabold px-2 py-0.5 rounded text-[10px] uppercase tracking-wide ${aiSuggestedPriority === "Emergency" ? "bg-red-500 text-white animate-pulse" :
+                          aiSuggestedPriority === "High" ? "bg-amber-500 text-white" :
+                            aiSuggestedPriority === "Medium" ? "bg-blue-600 text-white" :
+                              "bg-emerald-600 text-white"
+                        }`}>
                         {aiSuggestedPriority}
                       </span>
                     </div>
@@ -919,7 +921,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
 
       {/* STEP 2: Evidence & File Manager */}
       {wizardStep === 2 && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
           className="p-6 rounded-2xl bg-white/65 backdrop-blur-md border border-slate-200/60 shadow-sm space-y-6"
@@ -940,11 +942,10 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
             onDragLeave={handleDrag}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`w-full p-8 border-2 border-dashed rounded-2xl flex flex-col items-center justify-center space-y-3 cursor-pointer transition-all ${
-              dragActive 
-                ? "border-blue-500 bg-blue-50/20" 
+            className={`w-full p-8 border-2 border-dashed rounded-2xl flex flex-col items-center justify-center space-y-3 cursor-pointer transition-all ${dragActive
+                ? "border-blue-500 bg-blue-50/20"
                 : "border-slate-300 hover:border-blue-400 bg-slate-50/30 hover:bg-blue-50/10"
-            }`}
+              }`}
           >
             <input
               type="file"
@@ -1041,8 +1042,8 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                 {Math.round(((loadingStep + 1) / loadingSteps.length) * 100)}%
               </span>
               <div className="w-48 bg-slate-100 h-2 rounded-full overflow-hidden flex-1 md:flex-none border border-slate-200/30">
-                <div 
-                  className={`h-full ${theme === "emerald" ? "bg-emerald-600" : "bg-blue-600"} transition-all duration-300 rounded-full`} 
+                <div
+                  className={`h-full ${theme === "emerald" ? "bg-emerald-600" : "bg-blue-600"} transition-all duration-300 rounded-full`}
                   style={{ width: `${((loadingStep + 1) / loadingSteps.length) * 100}%` }}
                 />
               </div>
@@ -1107,7 +1108,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                 <div className="h-3 bg-slate-250/80 rounded w-1/4" />
                 <div className="h-3 bg-slate-250/80 rounded w-1/3 mt-1" />
                 <div className="h-3.5 bg-slate-250/80 rounded w-2/3 pt-2" />
-                
+
                 <div className="space-y-2.5 pt-4">
                   <div className="h-2.5 bg-slate-200/80 rounded w-full" />
                   <div className="h-2.5 bg-slate-200/80 rounded w-full" />
@@ -1135,7 +1136,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
 
       {/* STEP 4: Interactive Results View */}
       {wizardStep === 4 && analysis && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           className="space-y-6"
@@ -1143,7 +1144,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
         >
           {/* AI Civic Advisor Check: Private Matter Warning */}
           {analysis.isGovIssue === false && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               className="p-6 bg-amber-50 border border-amber-200 rounded-2xl flex flex-col md:flex-row gap-4 items-start md:items-center relative overflow-hidden shadow-xs"
@@ -1205,17 +1206,15 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
 
             {/* Grievance Quality Score Meter */}
             <div className="p-5 rounded-2xl border border-white/50 bg-white/45 backdrop-blur-xl shadow-sm flex items-start gap-4">
-              <div className={`p-3 rounded-xl flex-shrink-0 ${
-                (analysis.qualityScore || 80) >= 80 ? "bg-emerald-50 text-emerald-600" : "bg-amber-50 text-amber-600"
-              }`}>
+              <div className={`p-3 rounded-xl flex-shrink-0 ${(analysis.qualityScore || 80) >= 80 ? "bg-emerald-50 text-emerald-600" : "bg-amber-50 text-amber-600"
+                }`}>
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
                 <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider flex justify-between items-center">
                   Grievance Quality
-                  <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase ${
-                    (analysis.qualityScore || 80) >= 80 ? "bg-emerald-100 text-emerald-600" : "bg-amber-100 text-amber-600"
-                  }`}>
+                  <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase ${(analysis.qualityScore || 80) >= 80 ? "bg-emerald-100 text-emerald-600" : "bg-amber-100 text-amber-600"
+                    }`}>
                     {analysis.qualityScore || 75}/100
                   </span>
                 </span>
@@ -1231,7 +1230,7 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
 
           {/* Emergency / Urgency Alert Bulletin */}
           {analysis.priority === "Emergency" && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: -5 }}
               animate={{ opacity: 1, y: 0 }}
               className="p-5 bg-red-50 border border-red-200 rounded-2xl flex flex-col md:flex-row gap-4 justify-between items-start md:items-center shadow-xs relative overflow-hidden"
@@ -1286,9 +1285,8 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                 <div className="space-y-3">
                   <div className="flex justify-between items-baseline">
                     <span className="text-xl font-display font-extrabold text-slate-800">{manualSeverity} / 10</span>
-                    <span className={`text-[10px] uppercase font-mono font-bold ${
-                      manualSeverity >= 8 ? "text-red-600" : manualSeverity >= 5 ? "text-amber-600" : "text-emerald-600"
-                    }`}>
+                    <span className={`text-[10px] uppercase font-mono font-bold ${manualSeverity >= 8 ? "text-red-600" : manualSeverity >= 5 ? "text-amber-600" : "text-emerald-600"
+                      }`}>
                       {manualSeverity >= 8 ? "Critical Hazard" : manualSeverity >= 5 ? "Significant Grievance" : "Standard Issue"}
                     </span>
                   </div>
@@ -1342,11 +1340,10 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                             <button
                               key={opt}
                               onClick={() => setAnswers({ ...answers, [q.key]: opt })}
-                              className={`px-2.5 py-1 rounded-lg border text-[10px] font-medium transition-all cursor-pointer ${
-                                answers[q.key] === opt 
-                                  ? "bg-blue-600 border-blue-600 text-white shadow-sm" 
+                              className={`px-2.5 py-1 rounded-lg border text-[10px] font-medium transition-all cursor-pointer ${answers[q.key] === opt
+                                  ? "bg-blue-600 border-blue-600 text-white shadow-sm"
                                   : "bg-white border-slate-200 text-slate-500 hover:text-slate-800"
-                              }`}
+                                }`}
                             >
                               {opt}
                             </button>
@@ -1405,23 +1402,23 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                     <line x1="50" y1="80" x2="150" y2="120" stroke="#94A3B8" strokeWidth="1.5" strokeDasharray="3,3" />
                     <line x1="150" y1="40" x2="250" y2="80" stroke="#818CF8" strokeWidth="1.5" />
                     <line x1="150" y1="120" x2="250" y2="80" stroke="#34D399" strokeWidth="1.5" />
-                    
+
                     {/* Nodes */}
                     {/* Citizen Problem */}
                     <circle cx="50" cy="80" r="16" fill="#EFF6FF" stroke="#3B82F6" strokeWidth="2" />
                     <text x="50" y="84" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#2563EB">Issue</text>
                     <text x="50" y="105" textAnchor="middle" fontSize="7" fill="#64748B">Your Grievance</text>
-                    
+
                     {/* Category / Department */}
                     <circle cx="150" cy="40" r="16" fill="#F5F3FF" stroke="#8B5CF6" strokeWidth="2" />
                     <text x="150" y="44" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#7C3AED">Dept</text>
                     <text x="150" y="22" textAnchor="middle" fontSize="6" fill="#64748B" fontWeight="medium">{analysis.category.substring(0, 15)}...</text>
-                    
+
                     {/* Law / Act */}
                     <circle cx="150" cy="120" r="16" fill="#ECFDF5" stroke="#10B981" strokeWidth="2" />
                     <text x="150" y="124" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#059669">Law</text>
                     <text x="150" y="145" textAnchor="middle" fontSize="6" fill="#64748B" fontWeight="medium">Act Enforced</text>
-                    
+
                     {/* Resolution Node */}
                     <circle cx="250" cy="80" r="16" fill="#FFFBEB" stroke="#F59E0B" strokeWidth="2" />
                     <text x="250" y="84" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#D97706">Office</text>
@@ -1466,19 +1463,17 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                         {idx !== analysis.actionTimeline!.length - 1 && (
                           <div className="absolute left-2.5 top-5 w-0.5 h-full bg-slate-100" />
                         )}
-                        <div className={`w-5.5 h-5.5 rounded-full flex items-center justify-center font-mono text-[9px] font-bold z-10 flex-shrink-0 ${
-                          step.status === "Completed" ? "bg-emerald-100 text-emerald-700" :
-                          step.status === "In Progress" ? "bg-blue-100 text-blue-700 animate-pulse" : "bg-slate-100 text-slate-500"
-                        }`}>
+                        <div className={`w-5.5 h-5.5 rounded-full flex items-center justify-center font-mono text-[9px] font-bold z-10 flex-shrink-0 ${step.status === "Completed" ? "bg-emerald-100 text-emerald-700" :
+                            step.status === "In Progress" ? "bg-blue-100 text-blue-700 animate-pulse" : "bg-slate-100 text-slate-500"
+                          }`}>
                           {idx + 1}
                         </div>
                         <div className="space-y-0.5">
                           <div className="flex items-center gap-2">
                             <span className="font-semibold text-slate-800">{step.step}</span>
-                            <span className={`text-[8px] px-1.5 py-0.2 rounded font-semibold font-mono ${
-                              step.status === "Completed" ? "bg-emerald-50 text-emerald-600" :
-                              step.status === "In Progress" ? "bg-blue-50 text-blue-600" : "bg-slate-100 text-slate-500"
-                            }`}>{step.status}</span>
+                            <span className={`text-[8px] px-1.5 py-0.2 rounded font-semibold font-mono ${step.status === "Completed" ? "bg-emerald-50 text-emerald-600" :
+                                step.status === "In Progress" ? "bg-blue-50 text-blue-600" : "bg-slate-100 text-slate-500"
+                              }`}>{step.status}</span>
                           </div>
                           <p className="text-slate-500 leading-relaxed text-[11px]">{step.desc}</p>
                         </div>
@@ -1564,17 +1559,15 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                   <div className="flex bg-slate-100 p-0.5 rounded-lg text-xs self-end">
                     <button
                       onClick={() => setBilingualTab("english")}
-                      className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${
-                        bilingualTab === "english" ? "bg-white text-slate-800 shadow-xs" : "text-slate-500 hover:text-slate-800"
-                      }`}
+                      className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${bilingualTab === "english" ? "bg-white text-slate-800 shadow-xs" : "text-slate-500 hover:text-slate-800"
+                        }`}
                     >
                       English
                     </button>
                     <button
                       onClick={() => setBilingualTab("hindi")}
-                      className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${
-                        bilingualTab === "hindi" ? "bg-white text-slate-800 shadow-xs" : "text-slate-500 hover:text-slate-800"
-                      }`}
+                      className={`px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer ${bilingualTab === "hindi" ? "bg-white text-slate-800 shadow-xs" : "text-slate-500 hover:text-slate-800"
+                        }`}
                     >
                       हिन्दी (Hindi)
                     </button>
@@ -1632,11 +1625,10 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                     <button
                       onClick={handleDownloadPDF}
                       disabled={!isPdfUnlocked || pdfGenerating}
-                      className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
-                        isPdfUnlocked 
-                          ? "bg-red-50 text-red-700 hover:bg-red-100 border border-red-100" 
+                      className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${isPdfUnlocked
+                          ? "bg-red-50 text-red-700 hover:bg-red-100 border border-red-100"
                           : "bg-slate-50 text-slate-400 border border-slate-200/60 opacity-60 cursor-not-allowed"
-                      }`}
+                        }`}
                       title={isPdfUnlocked ? "Download Official PDF" : "Locked - reach 80+ Quality Score to download PDF"}
                     >
                       {pdfGenerating ? (
@@ -1683,9 +1675,8 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                   <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-blue-600" /> Complaint Quality Score Evaluator
                   </h4>
-                  <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
-                    isPdfUnlocked ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-700 border border-amber-200 animate-pulse"
-                  }`}>
+                  <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${isPdfUnlocked ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-700 border border-amber-200 animate-pulse"
+                    }`}>
                     {qualityScoreSum} / 100 Quality
                   </span>
                 </div>
@@ -1698,10 +1689,9 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                       <span>{isPdfUnlocked ? "🔓 PDF Download Unlocked" : `🔒 Reached ${qualityScoreSum}% (Needs 80% to Unlock PDF)`}</span>
                     </div>
                     <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-150">
-                      <div 
-                        className={`h-full transition-all duration-500 rounded-full ${
-                          isPdfUnlocked ? "bg-emerald-500" : qualityScoreSum >= 40 ? "bg-amber-500" : "bg-red-500"
-                        }`} 
+                      <div
+                        className={`h-full transition-all duration-500 rounded-full ${isPdfUnlocked ? "bg-emerald-500" : qualityScoreSum >= 40 ? "bg-amber-500" : "bg-red-500"
+                          }`}
                         style={{ width: `${qualityScoreSum}%` }}
                       />
                     </div>
@@ -1714,31 +1704,28 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                       <div>
                         <div className="flex justify-between items-center">
                           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">1. Description</span>
-                          <span className={`text-[10px] font-mono font-bold ${
-                            descScore === 40 ? "text-emerald-600" : descScore === 30 ? "text-amber-600" : "text-rose-600"
-                          }`}>
+                          <span className={`text-[10px] font-mono font-bold ${descScore === 40 ? "text-emerald-600" : descScore === 30 ? "text-amber-600" : "text-rose-600"
+                            }`}>
                             {descScore}/40
                           </span>
                         </div>
-                        
+
                         {/* Area specific Progress Bar */}
                         <div className="w-full bg-slate-200/60 h-1.5 rounded-full overflow-hidden mt-1">
-                          <div 
-                            className={`h-full transition-all duration-500 rounded-full ${
-                              descScore === 40 ? "bg-emerald-500" : descScore === 30 ? "bg-amber-500" : "bg-rose-500"
-                            }`} 
+                          <div
+                            className={`h-full transition-all duration-500 rounded-full ${descScore === 40 ? "bg-emerald-500" : descScore === 30 ? "bg-amber-500" : "bg-rose-500"
+                              }`}
                             style={{ width: `${(descScore / 40) * 100}%` }}
                           />
                         </div>
 
                         <p className="text-[10px] text-slate-500 leading-snug mt-1.5 flex items-center gap-1">
-                          <span className={`inline-block w-1.5 h-1.5 rounded-full ${
-                            descScore === 40 ? "bg-emerald-500" : descScore === 30 ? "bg-amber-500" : "bg-rose-500 animate-pulse"
-                          }`} />
-                          {descLength >= 100 
-                            ? "✨ High precision" 
-                            : descLength >= 50 
-                              ? "👍 Moderate detail" 
+                          <span className={`inline-block w-1.5 h-1.5 rounded-full ${descScore === 40 ? "bg-emerald-500" : descScore === 30 ? "bg-amber-500" : "bg-rose-500 animate-pulse"
+                            }`} />
+                          {descLength >= 100
+                            ? "✨ High precision"
+                            : descLength >= 50
+                              ? "👍 Moderate detail"
                               : "⚠️ Needs more detail"}
                         </p>
                       </div>
@@ -1771,31 +1758,28 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                       <div>
                         <div className="flex justify-between items-center">
                           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">2. Location</span>
-                          <span className={`text-[10px] font-mono font-bold ${
-                            locScore === 30 ? "text-emerald-600" : locScore === 20 ? "text-amber-600" : "text-rose-600"
-                          }`}>
+                          <span className={`text-[10px] font-mono font-bold ${locScore === 30 ? "text-emerald-600" : locScore === 20 ? "text-amber-600" : "text-rose-600"
+                            }`}>
                             {locScore}/30
                           </span>
                         </div>
 
                         {/* Area specific Progress Bar */}
                         <div className="w-full bg-slate-200/60 h-1.5 rounded-full overflow-hidden mt-1">
-                          <div 
-                            className={`h-full transition-all duration-500 rounded-full ${
-                              locScore === 30 ? "bg-emerald-500" : locScore === 20 ? "bg-amber-500" : "bg-rose-500"
-                            }`} 
+                          <div
+                            className={`h-full transition-all duration-500 rounded-full ${locScore === 30 ? "bg-emerald-500" : locScore === 20 ? "bg-amber-500" : "bg-rose-500"
+                              }`}
                             style={{ width: `${(locScore / 30) * 100}%` }}
                           />
                         </div>
 
                         <p className="text-[10px] text-slate-500 leading-snug mt-1.5 flex items-center gap-1">
-                          <span className={`inline-block w-1.5 h-1.5 rounded-full ${
-                            locScore === 30 ? "bg-emerald-500" : locScore === 20 ? "bg-amber-500" : "bg-rose-500 animate-pulse"
-                          }`} />
-                          {locLength >= 25 
-                            ? "✨ Very precise" 
-                            : locLength >= 12 
-                              ? "👍 Clear address" 
+                          <span className={`inline-block w-1.5 h-1.5 rounded-full ${locScore === 30 ? "bg-emerald-500" : locScore === 20 ? "bg-amber-500" : "bg-rose-500 animate-pulse"
+                            }`} />
+                          {locLength >= 25
+                            ? "✨ Very precise"
+                            : locLength >= 12
+                              ? "👍 Clear address"
                               : "⚠️ Brief address"}
                         </p>
                       </div>
@@ -1815,31 +1799,28 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                       <div>
                         <div className="flex justify-between items-center">
                           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">3. Evidence</span>
-                          <span className={`text-[10px] font-mono font-bold ${
-                            evScore === 30 ? "text-emerald-600" : evScore === 15 ? "text-amber-600" : "text-rose-600"
-                          }`}>
+                          <span className={`text-[10px] font-mono font-bold ${evScore === 30 ? "text-emerald-600" : evScore === 15 ? "text-amber-600" : "text-rose-600"
+                            }`}>
                             {evScore}/30
                           </span>
                         </div>
 
                         {/* Area specific Progress Bar */}
                         <div className="w-full bg-slate-200/60 h-1.5 rounded-full overflow-hidden mt-1">
-                          <div 
-                            className={`h-full transition-all duration-500 rounded-full ${
-                              evScore === 30 ? "bg-emerald-500" : evScore === 15 ? "bg-amber-500" : "bg-rose-500"
-                            }`} 
+                          <div
+                            className={`h-full transition-all duration-500 rounded-full ${evScore === 30 ? "bg-emerald-500" : evScore === 15 ? "bg-amber-500" : "bg-rose-500"
+                              }`}
                             style={{ width: `${(evScore / 30) * 100}%` }}
                           />
                         </div>
 
                         <p className="text-[10px] text-slate-500 leading-snug mt-1.5 flex items-center gap-1">
-                          <span className={`inline-block w-1.5 h-1.5 rounded-full ${
-                            evScore === 30 ? "bg-emerald-500" : evScore === 15 ? "bg-amber-500" : "bg-rose-500 animate-pulse"
-                          }`} />
-                          {evCount >= 2 
-                            ? `✨ Attached ${evCount} files` 
-                            : evCount === 1 
-                              ? "👍 Attached 1 file" 
+                          <span className={`inline-block w-1.5 h-1.5 rounded-full ${evScore === 30 ? "bg-emerald-500" : evScore === 15 ? "bg-amber-500" : "bg-rose-500 animate-pulse"
+                            }`} />
+                          {evCount >= 2
+                            ? `✨ Attached ${evCount} files`
+                            : evCount === 1
+                              ? "👍 Attached 1 file"
                               : "⚠️ No files attached"}
                         </p>
                       </div>
@@ -1870,11 +1851,10 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                     <button
                       onClick={handleDownloadPDF}
                       disabled={!isPdfUnlocked || pdfGenerating}
-                      className={`w-full py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md active:scale-98 ${
-                        isPdfUnlocked 
-                          ? `${theme === "emerald" ? "bg-emerald-600 hover:bg-emerald-700" : "bg-blue-600 hover:bg-blue-700"} text-white cursor-pointer` 
+                      className={`w-full py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md active:scale-98 ${isPdfUnlocked
+                          ? `${theme === "emerald" ? "bg-emerald-600 hover:bg-emerald-700" : "bg-blue-600 hover:bg-blue-700"} text-white cursor-pointer`
                           : "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
-                      }`}
+                        }`}
                     >
                       {pdfGenerating ? (
                         <>
@@ -1929,17 +1909,15 @@ export default function AiAssistant({ language, theme, onAddComplaint, onNavigat
                       <div className="flex gap-2">
                         <button
                           onClick={() => setIsUpvoted(true)}
-                          className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
-                            isUpvoted === true ? "bg-emerald-50 border-emerald-300 text-emerald-700" : "bg-slate-50 border-slate-200 text-slate-400"
-                          }`}
+                          className={`p-1.5 rounded-lg border transition-all cursor-pointer ${isUpvoted === true ? "bg-emerald-50 border-emerald-300 text-emerald-700" : "bg-slate-50 border-slate-200 text-slate-400"
+                            }`}
                         >
                           <ThumbsUp className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => setIsUpvoted(false)}
-                          className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
-                            isUpvoted === false ? "bg-red-50 border-red-300 text-red-700" : "bg-slate-50 border-slate-200 text-slate-400"
-                          }`}
+                          className={`p-1.5 rounded-lg border transition-all cursor-pointer ${isUpvoted === false ? "bg-red-50 border-red-300 text-red-700" : "bg-slate-50 border-slate-200 text-slate-400"
+                            }`}
                         >
                           <ThumbsDown className="w-3.5 h-3.5" />
                         </button>

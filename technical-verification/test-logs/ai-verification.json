@@ -1,0 +1,171 @@
+{
+  "envConfigured": {
+    "GEMINI_API_KEY": false,
+    "configuredModels": {
+      "orchestrator": "gemini-3.5-flash (server/ai/orchestrator.ts)",
+      "chatAndIssue": "gemini-3.5-flash (server/ai/gemini.ts)",
+      "triageSuggest": "gemini-3.6-flash (server/ai/gemini.ts)"
+    }
+  },
+  "triageTests": [
+    {
+      "label": "Sanitation (with 'Main Market Road' address)",
+      "httpStatus": 200,
+      "expectedCategory": "Sanitation",
+      "actualCategory": "Sanitation",
+      "priority": "High",
+      "reasoning": "Significant infrastructure defect, health hazard, or active public disruption identified.",
+      "matched": true
+    },
+    {
+      "label": "Water Supply & Drainage",
+      "httpStatus": 200,
+      "expectedCategory": "Water Supply & Drainage",
+      "actualCategory": "Water Supply & Drainage",
+      "priority": "High",
+      "reasoning": "Significant infrastructure defect, health hazard, or active public disruption identified.",
+      "matched": true
+    },
+    {
+      "label": "Roads & Infrastructure",
+      "httpStatus": 200,
+      "expectedCategory": "Roads & Infrastructure",
+      "actualCategory": "Roads & Infrastructure",
+      "priority": "High",
+      "reasoning": "Significant infrastructure defect, health hazard, or active public disruption identified.",
+      "matched": true
+    },
+    {
+      "label": "Electricity",
+      "httpStatus": 200,
+      "expectedCategory": "Electricity",
+      "actualCategory": "Electricity",
+      "priority": "Emergency",
+      "reasoning": "High risk parameters or critical safety hazards detected in complaint text.",
+      "matched": true
+    },
+    {
+      "label": "Cyber Crime",
+      "httpStatus": 200,
+      "expectedCategory": "Cyber Crime",
+      "actualCategory": "Cyber Crime",
+      "priority": "Low",
+      "reasoning": "Minor public inquiry or general maintenance grievance.",
+      "matched": true
+    },
+    {
+      "label": "Consumer Dispute",
+      "httpStatus": 200,
+      "expectedCategory": "Consumer Dispute",
+      "actualCategory": "Consumer Dispute",
+      "priority": "Low",
+      "reasoning": "Minor public inquiry or general maintenance grievance.",
+      "matched": true
+    }
+  ],
+  "analyzeTests": [
+    {
+      "label": "Sanitation (with 'Main Market Road' address)",
+      "httpStatus": 200,
+      "category": "Sanitation",
+      "department": "Solid Waste Management & Sanitation Division",
+      "priority": "Medium",
+      "severityScore": 5,
+      "legalAct": "Solid Waste Management Rules, 2016 (MoEFCC Notification S.O. 1357(E))",
+      "schemes": [
+        "Swachh Bharat Mission – Urban (SBM-U 2.0)",
+        "CPGRAMS (PGPORTAL) Central Grievance Portal"
+      ],
+      "hasEnglishDraft": true,
+      "hasHindiDraft": true,
+      "mode": "Rule-Based Sub-Engine Fallback (GEMINI_API_KEY unset)"
+    },
+    {
+      "label": "Water Supply & Drainage",
+      "httpStatus": 200,
+      "category": "Water Supply & Drainage",
+      "department": "Municipal Water Supply & Sewerage Board",
+      "priority": "Medium",
+      "severityScore": 5,
+      "legalAct": "State Municipal / Water Supply & Sewerage Board Regulations",
+      "schemes": [
+        "Atal Mission for Rejuvenation and Urban Transformation (AMRUT 2.0)"
+      ],
+      "hasEnglishDraft": true,
+      "hasHindiDraft": true,
+      "mode": "Rule-Based Sub-Engine Fallback (GEMINI_API_KEY unset)"
+    },
+    {
+      "label": "Roads & Infrastructure",
+      "httpStatus": 200,
+      "category": "Roads & Infrastructure",
+      "department": "Public Works Department (PWD)",
+      "priority": "Medium",
+      "severityScore": 5,
+      "legalAct": "State Municipal & Public Works Maintenance Bylaws",
+      "schemes": [
+        "CPGRAMS / State Public Grievance Redressal Portal"
+      ],
+      "hasEnglishDraft": true,
+      "hasHindiDraft": true,
+      "mode": "Rule-Based Sub-Engine Fallback (GEMINI_API_KEY unset)"
+    },
+    {
+      "label": "Electricity",
+      "httpStatus": 200,
+      "category": "Electricity",
+      "department": "State Electricity Distribution Corporation (DISCOM)",
+      "priority": "Emergency",
+      "severityScore": 10,
+      "legalAct": "The Electricity Act, 2003 (Section 57) & Rights of Consumers Rules, 2020",
+      "schemes": [
+        "CPGRAMS / State Public Grievance Redressal Portal"
+      ],
+      "hasEnglishDraft": true,
+      "hasHindiDraft": true,
+      "mode": "Rule-Based Sub-Engine Fallback (GEMINI_API_KEY unset)"
+    },
+    {
+      "label": "Cyber Crime",
+      "httpStatus": 200,
+      "category": "Cyber Crime",
+      "department": "Cyber Crime Investigation Cell (I4C / State Police)",
+      "priority": "Medium",
+      "severityScore": 5,
+      "legalAct": "Information Technology Act, 2000 & MHA I4C Financial Cyber Fraud Framework",
+      "schemes": [
+        "National Cyber Crime Reporting Portal (1930 / cybercrime.gov.in)"
+      ],
+      "hasEnglishDraft": true,
+      "hasHindiDraft": true,
+      "mode": "Rule-Based Sub-Engine Fallback (GEMINI_API_KEY unset)"
+    },
+    {
+      "label": "Consumer Dispute",
+      "httpStatus": 200,
+      "category": "Consumer Dispute",
+      "department": "District Consumer Disputes Redressal Commission / NCH",
+      "priority": "Medium",
+      "severityScore": 5,
+      "legalAct": "Consumer Protection Act, 2019",
+      "schemes": [
+        "National Consumer Helpline (NCH - 1915 / consumerhelpline.gov.in)"
+      ],
+      "hasEnglishDraft": true,
+      "hasHindiDraft": true,
+      "mode": "Rule-Based Sub-Engine Fallback (GEMINI_API_KEY unset)"
+    }
+  ],
+  "privateRedirectTest": {
+    "httpStatus": 200,
+    "isGovIssue": false,
+    "department": "Private Corporate Support",
+    "advisorResponse": "Slow internet speed is typically a contract issue with your private Internet Service Provider (ISP) such as Airtel, Jio, or ACT. Please contact their respective customer helpline. If they refuse to provide services despite payment, you can file a case with the Consumer Forum (National Consumer Helpline: 1915)."
+  },
+  "bilingualTest": {
+    "httpStatus": 200,
+    "department": "Municipal Water Supply & Sewerage Board",
+    "englishSnippet": "To,\nThe Commissioner,\nMunicipal Water Supply & Sewerage Board\n\nSubject: Formal Complaint regarding Water pipe leaking near Sector...\n\nRespec",
+    "hindiSnippet": "सेवा में,\nआयुक्त महोदय,\nMunicipal Water Supply & Sewerage Board\n\nविषय: Water pipe leaking near Sector... के निवारण के संबंध में औपचारिक शिका"
+  }
+}

@@ -135,13 +135,13 @@ export class AiEngine {
       let priority: "Low" | "Medium" | "High" | "Emergency" = "Medium";
       let reasoning = "Categorized based on key terms found in input description.";
 
-      if (lower.includes("wire") || lower.includes("spark") || lower.includes("fire") || lower.includes("leak") || lower.includes("gas") || lower.includes("shock")) {
+      if (lower.includes("wire") || lower.includes("spark") || lower.includes("fire") || lower.includes("gas leak") || lower.includes("shock") || lower.includes("electrocution")) {
         priority = "Emergency";
         reasoning = "High risk parameters or critical safety hazards detected in complaint text.";
-      } else if (lower.includes("pothole") || lower.includes("blocking") || lower.includes("overflow") || lower.includes("stolen") || lower.includes("cheated")) {
+      } else if (lower.includes("pothole") || lower.includes("blocking") || lower.includes("overflow") || lower.includes("stolen") || lower.includes("cheated") || lower.includes("scam") || lower.includes("hazard") || lower.includes("flooding")) {
         priority = "High";
-        reasoning = "Significant infrastructure defect or active public disruption identified.";
-      } else if (lower.includes("clean") || lower.includes("light") || lower.includes("delay")) {
+        reasoning = "Significant infrastructure defect, health hazard, or active public disruption identified.";
+      } else if (lower.includes("clean") || lower.includes("light") || lower.includes("delay") || lower.includes("leak") || lower.includes("garbage") || lower.includes("waste")) {
         priority = "Medium";
         reasoning = "Standard civic amenity maintenance request.";
       } else {
@@ -149,18 +149,21 @@ export class AiEngine {
         reasoning = "Minor public inquiry or general maintenance grievance.";
       }
 
-      if (lower.includes("wire") || lower.includes("light") || lower.includes("electricity") || lower.includes("pole") || lower.includes("power")) {
-        category = "Electricity";
-      } else if (lower.includes("pothole") || lower.includes("road") || lower.includes("bridge") || lower.includes("footpath")) {
-        category = "Roads & Infrastructure";
-      } else if (lower.includes("water") || lower.includes("pipe") || lower.includes("drain") || lower.includes("sewage")) {
-        category = "Water Supply & Drainage";
-      } else if (lower.includes("scam") || lower.includes("upi") || lower.includes("otp") || lower.includes("cyber") || lower.includes("bank")) {
+      // Check domain-specific keywords before generic address terms such as "road" or "street"
+      if (/\b(scam|upi|otp|cyber|phishing)\b|bank fraud/i.test(lower)) {
         category = "Cyber Crime";
-      } else if (lower.includes("loudspeaker") || lower.includes("noise") || lower.includes("sound") || lower.includes("music")) {
+      } else if (/\b(electricity|wire|streetlight|transformer|pole|voltage)\b|street light|power cut/i.test(lower)) {
+        category = "Electricity";
+      } else if (/\b(water|pipe|valve|drain|sewer|sewage|leak|leakage)\b/i.test(lower)) {
+        category = "Water Supply & Drainage";
+      } else if (/\b(garbage|waste|trash|sanitation|litter|dump|odor)\b/i.test(lower)) {
+        category = "Sanitation";
+      } else if (/\b(loudspeaker|noise|decibel|sound|music)\b/i.test(lower)) {
         category = "Noise Pollution";
-      } else if (lower.includes("refund") || lower.includes("bill") || lower.includes("defect") || lower.includes("seller") || lower.includes("product")) {
+      } else if (/\b(refund|defective|seller|merchant|warranty|consumer)\b/i.test(lower)) {
         category = "Consumer Dispute";
+      } else if (/\b(pothole|asphalt|bridge|footpath|highway|road)\b/i.test(lower)) {
+        category = "Roads & Infrastructure";
       }
 
       return {

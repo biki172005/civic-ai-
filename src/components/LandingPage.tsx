@@ -264,18 +264,18 @@ export default function LandingPage({ language, theme, onNavigateTab }: LandingP
             >
               <div>
                 <h4 className={`text-2xl font-display font-bold text-slate-850 flex items-center`}>
-                  14K+
+                  Sandbox
                 </h4>
                 <p className="text-[10px] uppercase font-mono tracking-wider text-slate-400 mt-1">
-                  {language === "english" ? "Dossiers Saved" : "दस्तावेज़ सहेजे गए"}
+                  {language === "english" ? "Local & Cloud Ready" : "स्थानीय और क्लाउड रेडी"}
                 </p>
               </div>
               <div>
                 <h4 className="text-2xl font-display font-bold text-slate-850">
-                  99.2%
+                  AI + Rules
                 </h4>
                 <p className="text-[10px] uppercase font-mono tracking-wider text-slate-400 mt-1">
-                  {language === "english" ? "Matching Accuracy" : "सटीक वर्गीकरण"}
+                  {language === "english" ? "Guided Classification" : "निर्देशित वर्गीकरण"}
                 </p>
               </div>
               <div>
@@ -330,8 +330,8 @@ export default function LandingPage({ language, theme, onNavigateTab }: LandingP
               <div className="p-4 rounded-2xl bg-white/50 backdrop-blur-sm border border-slate-200/50 flex items-center gap-3 shadow-md max-w-xs ml-auto">
                 <Award className={`w-10 h-10 ${primaryTextColor} flex-shrink-0 bg-white p-2 rounded-xl shadow-sm`} />
                 <div>
-                  <h5 className="text-xs font-bold text-slate-800">ISO 27001 Certified</h5>
-                  <p className="text-[10px] text-slate-500">Secure Sandboxed Data Vault</p>
+                  <h5 className="text-xs font-bold text-slate-800">Privacy-First PII Shield</h5>
+                  <p className="text-[10px] text-slate-500">Masks Aadhaar, PAN &amp; Card Numbers</p>
                 </div>
               </div>
             </div>
@@ -473,7 +473,7 @@ export default function LandingPage({ language, theme, onNavigateTab }: LandingP
       <section className="space-y-12">
         <div className="text-center space-y-3">
           <h2 className="text-3xl font-display font-bold text-slate-800 flex items-center justify-center gap-1.5">
-            <Users className={`w-7 h-7 ${primaryTextColor}`} /> {t.testimonials}
+            <Users className={`w-7 h-7 ${primaryTextColor}`} /> {language === "english" ? "Illustrative Citizen Scenarios (Demo)" : "उदाहरणात्मक नागरिक परिदृश्य (डेमो)"}
           </h2>
           <p className="text-sm text-slate-500 max-w-md mx-auto">
             {t.testimonialsDesc}

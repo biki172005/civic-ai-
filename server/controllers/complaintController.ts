@@ -86,6 +86,14 @@ export class ComplaintController {
     try {
       if (!req.user) return res.status(401).json({ error: "Unauthorized" });
 
+      const existing = await complaintRepo.findById(req.params.id);
+      if (!existing) {
+        return res.status(404).json({ error: "Complaint not found." });
+      }
+      if (existing.user_id !== req.user.id) {
+        return res.status(403).json({ error: "Forbidden. You do not own this complaint." });
+      }
+
       const { status, description } = req.body;
       if (!status || !description) {
         return res.status(400).json({ error: "Status and description are required." });

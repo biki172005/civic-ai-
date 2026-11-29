@@ -75,7 +75,7 @@ export class AIOrchestrator {
     }
 
     const safeTitle = request.title || safeDescription.substring(0, 50) + "...";
-    const selectedCategory = request.category || "Sanitation";
+    const selectedCategory = SubEngines.inferCategory(safeDescription, request.category || "Sanitation");
     const selectedLang = request.language || "english";
 
     // 2. Context Engine & Memory Engine: Fetch historical records for personalized context

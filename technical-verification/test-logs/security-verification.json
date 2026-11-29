@@ -1,0 +1,62 @@
+{
+  "tests": [
+    {
+      "name": "Unauthorized API Access (No JWT)",
+      "status": "PASS",
+      "detail": "GET /api/v1/complaints -> HTTP 401"
+    },
+    {
+      "name": "Invalid / Forged JWT Rejection",
+      "status": "PASS",
+      "detail": "GET /api/v1/complaints (bad JWT) -> HTTP 403"
+    },
+    {
+      "name": "Cross-User Complaint & Notification Isolation",
+      "status": "PASS",
+      "detail": "GET:403, PUT:403, DELETE:403, Notif:404"
+    },
+    {
+      "name": "Input Validation (Missing Required Fields)",
+      "status": "PASS",
+      "detail": "POST /api/v1/complaints {} -> HTTP 400"
+    },
+    {
+      "name": "Sensitive PII Masking (Aadhaar, PAN, Card)",
+      "status": "PASS",
+      "detail": "Masked Aadhaar->XXXX-XXXX-XXXX, PAN->XXXXX0000X, Card->XXXX-XXXX-XXXX-XXXX: true"
+    },
+    {
+      "name": "XSS & SQLi Input Handling (Stored Plain Text / Parameterized)",
+      "status": "PASS",
+      "detail": "HTTP 201; stored safely as inert string; React JSX escapes output & pg uses $1 parameterized queries."
+    },
+    {
+      "name": "Helmet Security Headers & Rate Limiter Headers",
+      "status": "PASS",
+      "detail": "X-Content-Type-Options: nosniff, X-Frame-Options: SAMEORIGIN, X-RateLimit-Limit: 120 (CSP intentionally disabled for iframe compatibility)"
+    },
+    {
+      "name": "API Rate Limiter Enforcement (429 Too Many Requests)",
+      "status": "PASS",
+      "detail": "Rate limiter triggered HTTP 429 after exceeding 120 req/min threshold"
+    },
+    {
+      "name": "npm Dependency Vulnerability Audit",
+      "status": "PARTIAL",
+      "detail": "Total: 13, Critical: 1, High: 10, Moderate: 2, Low: 0"
+    },
+    {
+      "name": "Frontend Bundle Secret Exposure & .env Protection",
+      "status": "PASS",
+      "detail": ".env* gitignored; server secrets absent from client dist/assets JS bundles."
+    }
+  ],
+  "auditSummary": {
+    "info": 0,
+    "low": 0,
+    "moderate": 2,
+    "high": 10,
+    "critical": 1,
+    "total": 13
+  }
+}

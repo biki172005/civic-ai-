@@ -1,0 +1,103 @@
+{
+  "startedAt": "2026-11-27T11:08:24.373Z",
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "pageErrors": [],
+  "http4xx5xx": [],
+  "dialogs": [
+    "File size exceeds 5MB limit!"
+  ],
+  "checks": {
+    "registrationAndAuth": {
+      "shortPasswordValidation": true,
+      "emailRegistrationSimulated": true,
+      "sessionPersistedAfterReload": true
+    },
+    "googleMaps": {
+      "GOOGLE_MAPS_PLATFORM_KEY": false,
+      "gracefulFallbackRendered": true
+    },
+    "evidenceStorage": {
+      "oversizedOver5MBRejected": true,
+      "unsupportedTxtAcceptedByInput": true,
+      "removalWorked": true,
+      "storedValueInLocalStorage": [
+        "evidence_test.png",
+        "evidence_test.jpg",
+        "evidence_test.pdf"
+      ],
+      "actualFileBytesStored": false
+    },
+    "aiRoutingAfterFix": {
+      "triageText": "Suggested Category:Water Supply & Drainage",
+      "orchestratorDept": "Responsible AgencyMunicipal Water Supply & Sewerage BoardWater Supply & Drainage"
+    },
+    "csvExport": {
+      "filePath": "c:\\Users\\btwit\\Downloads\\civicai-—-ai-powered-citizen-assistance-platform\\technical-verification\\exported-files\\CivicAI_Grievance_Dossier_List.csv",
+      "rowCount": 4,
+      "header": "Grievance ID,Citizen Name,Category,Department,Priority,Status,Created Date,Sector Location",
+      "containsTestCitizen": true
+    },
+    "qrCode": {
+      "decodedUrl": "https://civicai.app/verify/CIVIC-121180",
+      "decodedInspectorPayload": {
+        "civicai_ticket": "CIVIC-121180",
+        "citizen": "Aarav Sharma",
+        "category": "Water Supply & Drainage",
+        "department": "Municipal Water Supply & Sewerage Board",
+        "status": "Submitted",
+        "location": "Block B, Sector 14, Opposite Main Market & District Hospital Complex, Civil Lines Ward 15",
+        "legal_act": "State Municipal / Water Supply & Sewerage Board Regulations"
+      },
+      "qrDecodeSuccess": true
+    },
+    "completeLifecycle": {
+      "stagesVerified": [
+        "Draft",
+        "Submitted",
+        "Under Review",
+        "Assigned",
+        "Inspection",
+        "Resolved"
+      ],
+      "persistedAfterRefresh": true,
+      "feedbackSubmitted": true
+    },
+    "serviceWorker": {
+      "supported": true,
+      "scope": "http://localhost:3012/",
+      "activeState": "activated",
+      "scriptURL": "http://localhost:3012/sw.js",
+      "cacheNames": [
+        "civicai-cache-v3"
+      ],
+      "cachedUrlsCount": 6,
+      "cachedUrls": [
+        "http://localhost:3012/index.html",
+        "http://localhost:3012/fonts/Hind-Regular.ttf",
+        "http://localhost:3012/",
+        "http://localhost:3012/assets/index-Ys9PXtp0.css",
+        "http://localhost:3012/assets/index-D-conxCg.js",
+        "http://localhost:3012/favicon.svg"
+      ]
+    },
+    "offlineQueue": {
+      "aiRequestWhileOfflineBlocked": true,
+      "offlineReloadServedBySW": true,
+      "pendingSyncPersistedAfterReload": true
+    },
+    "onlineResync": {
+      "pendingSyncCleared": true
+    },
+    "themeAndLangPersistence": {
+      "hindiPersistedAcrossReload": true,
+      "emeraldThemePersisted": true
+    },
+    "buildQuality": {
+      "mobileNoHorizontalOverflow": true,
+      "unexpectedConsoleErrorsCount": 0,
+      "favicon404Present": false
+    }
+  }
+}

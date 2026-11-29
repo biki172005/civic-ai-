@@ -142,6 +142,9 @@ export default function NearbyOffices({ language, theme }: NearbyOfficesProps) {
         <p className="text-sm text-slate-500 mt-1">
           {t.publicOfficesDesc}
         </p>
+        <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 mt-2 inline-block">
+          Demonstration Office Directory: Sample addresses and regional numbers shown below are for sandbox demonstration; official national helplines (112, 1912, 1930, 1915) are active across India.
+        </p>
       </div>
 
       {/* Main split dashboard: Map + Directory */}
